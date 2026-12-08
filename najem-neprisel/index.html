@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronájem a správa bytu | Nájem s radostí</title>
+<style>
+:root{
+  --teal:#008291;--accent:#39aaba;--ice:#73c7d2;--ink:#000;
+  --deep:#073d46;--dark:#052b33;--action:#006975;--pale:#edf8f9;
+  --gutter:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.6 "Nexa Regular",system-ui,sans-serif}
+.wrap{width:min(100%,85rem);margin-inline:auto;padding-inline:var(--gutter)}
+.masthead,.hero{background:var(--dark);color:#fff}
+.masthead .wrap,.footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;padding-block:1.2rem}
+.masthead a,.footer a{color:inherit;text-underline-offset:.25em}
+.masthead strong{font-size:1.12rem}
+.hero{background:radial-gradient(ellipse at 92% 16%,var(--action),transparent 62%),var(--dark)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(2rem,4vw,4.5rem);padding-block:clamp(3rem,7vw,7.5rem)}
+h1,h2{font-family:"Nexa Heavy",system-ui,sans-serif;line-height:1.07;letter-spacing:-.045em;margin:0 0 .45em}
+h1{font-size:clamp(2.65rem,5vw,5rem);text-wrap:balance}
+h1 span{display:block;color:var(--ice)}
+h2{font-size:clamp(1.8rem,3.8vw,3rem);text-wrap:balance}
+p{max-width:57ch;margin:.5rem 0 1.3rem}
+.hero p{color:#e0f3f5;font-size:clamp(1rem,1.5vw,1.18rem)}
+a{color:var(--action)}
+.button{display:inline-flex;align-items:center;gap:.65rem;min-height:3rem;padding:.75rem 1.2rem;border:0;border-radius:.55rem;background:var(--action);color:white;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.hero .button{background:var(--ice);color:var(--dark)}
+.button:hover{background:var(--deep)}
+.hero .button:hover{background:#a1e2ea}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero :focus-visible,.masthead :focus-visible,.footer :focus-visible{outline-color:var(--ice)}
+.video-panel{margin:0;min-width:0;padding:.6rem;border:1px solid #73c7d280;border-radius:1.25rem;background:#ffffff14;box-shadow:0 1.3rem 3.8rem #041a22a0}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:.8rem;background:var(--dark);object-fit:contain}
+figcaption{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.65rem .65rem .2rem;color:#e0f3f5;font-size:.875rem}
+figcaption span{color:var(--ice)}
+.services,.ebook,.contact{padding-block:clamp(2.75rem,6vw,5.75rem)}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.service-card{border:1px solid #cce5e8;border-top:4px solid var(--accent);border-radius:.85rem;padding:clamp(1.4rem,3vw,2.4rem)}
+.service-card h2{color:var(--deep)}
+.service-card p{margin-bottom:0}
+.ebook{background:var(--pale)}
+.ebook-inner,.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(1.5rem,5vw,4.5rem)}
+.ebook-inner{align-items:center}
+.ebook-cover{display:block;width:min(100%,13rem);height:auto;justify-self:center;border-radius:.35rem;box-shadow:0 1rem 2rem #073d4630}
+.contact h2{color:var(--deep)}
+.booking-card{background:var(--pale);padding:clamp(1.2rem,3vw,2rem);border-radius:1rem}
+.booking-card h3{margin:0;color:var(--deep);font-size:1.25rem}
+.footer{color:#fff;background:var(--dark);border-top:4px solid var(--accent)}
+.footer-signature{display:grid;gap:.15rem}
+.footer-slogan{color:var(--ice)}
+@media(max-width:800px){.hero-inner,.contact{grid-template-columns:1fr}}
+@media(max-width:540px){.services,.ebook-inner{grid-template-columns:1fr}.ebook-cover{justify-self:start;width:9rem}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap"><strong>Nájem s radostí</strong><a href="tel:+420737132041">737 132 041</a></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="titulek">
+  <div class="wrap hero-inner">
+    <div>
+      <h1 id="titulek">Najdeme nájemníka. <span>Postaráme se o váš byt.</span></h1>
+      <p>S Radkou zařídíme prohlídky, výběr nájemníka, smlouvu a předání. Pokud nám svěříte i správu, převezmeme komunikaci s nájemníkem, kontrolu plateb a podle dohody i řešení běžných oprav.</p>
+      <a class="button" href="https://calendar.app.google/sjKz1id4Qhru5mKw9">Domluvit konzultaci <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="video-panel">
+      <video controls playsinline preload="auto" aria-label="Tomáš Veigl představuje Nájem s radostí" aria-describedby="video-popis">
+        <source src="najem-s-radosti-uvod.mp4" type="video/mp4">
+        <a href="najem-s-radosti-uvod.mp4">Otevřít video o pronájmu a správě bytu</a>
+      </video>
+      <figcaption id="video-popis">Tomáš Veigl o pronájmu a správě bytu <span>24 sekund</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap services" aria-label="Možnosti spolupráce">
+  <article class="service-card"><h2>Hledáte nájemníka?</h2><p>Připravíme inzerci, povedeme prohlídky a prověříme zájemce. Výběr probereme s vámi a zajistíme smlouvu i předání bytu.</p></article>
+  <article class="service-card"><h2>Už pronajímáte?</h2><p>Probereme, jak je nájem nastavený a co chcete předat do správy. Nájemník bude vědět, komu volat, a vy budete mít přehled o tom, co se v bytě děje.</p></article>
+</section>
+<section class="ebook" aria-labelledby="ebook">
+  <div class="wrap ebook-inner">
+    <img class="ebook-cover" src="najem-neprisel-obal.jpg" alt="Obálka e-booku Nájem nepřišel" loading="lazy">
+    <div><h2 id="ebook">Nájem nepřišel</h2><p>Průvodce pro majitele bytu, kteří chtějí vědět, jak postupovat, když nájemník nezaplatí.</p><a class="button" href="https://api.cliqsales.cz/widget/form/NruaNeV3fKfPF2b2MPk2">Poslat e-book e-mailem</a></div>
+  </div>
+</section>
+<section class="wrap contact" aria-labelledby="kontakt">
+  <div><h2 id="kontakt">Proberme váš byt</h2><p>Chcete najít nájemníka nebo předat byt do správy? Probereme vaši situaci a možnosti spolupráce.</p></div>
+  <div class="booking-card">
+    <h3>Online konzultace s Tomášem Veiglem</h3>
+    <p>30 minut přes Google Meet. V kalendáři si vyberete volný termín.</p>
+    <a class="button" href="https://calendar.app.google/sjKz1id4Qhru5mKw9">Vybrat termín konzultace <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-signature"><strong>Tomáš a Radka Veiglovi</strong><span class="footer-slogan">Vaše cesta k domovu</span></div><a href="https://najemsradosti.cz/">Nájem s radostí</a></div></footer>
+
+</body></html>
