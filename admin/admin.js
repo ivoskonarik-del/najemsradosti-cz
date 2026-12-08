@@ -607,6 +607,12 @@ function pagesTable(rows, total) {
 function shareTable(rows, label, total, name) {
   return `<table class="tbl"><thead><tr><th>${label}</th><th class="n">Návštěvy</th><th class="n">Podíl</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(name(r))}<div class="meter" aria-hidden="true"><i style="width:${pct(r.visits, total)}%"></i></div></td><td class="n">${num(r.visits)}</td><td class="n">${pct(r.visits, total)} %</td></tr>`).join('') || `<tr><td colspan="3" class="muted">Zatím žádná data.</td></tr>`}</tbody></table>`;
 }
+function leadsTable(d) {
+  const rows = d.leads || [], total = rows.reduce((a, r) => a + r.leads, 0);
+  if (!rows.length) return '<p class="card-pad muted">V tomto období zatím nepřišla žádná poptávka z formuláře.</p>';
+  const vis = Object.fromEntries((d.sources || []).map((r) => [r.src, r.visits]));
+  return `<table class="tbl"><thead><tr><th>Zdroj</th><th class="n">Poptávky</th><th class="n">Návštěvy</th><th class="n">Z návštěv</th></tr></thead><tbody>${rows.map((r) => { const v = vis[r.src] || 0; return `<tr><td>${esc(SRC_NAMES[r.src] ?? r.src)}<div class="meter" aria-hidden="true"><i style="width:${pct(r.leads, total)}%"></i></div></td><td class="n">${num(r.leads)}</td><td class="n">${num(v)}</td><td class="n">${v ? (r.leads / v * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' %' : '–'}</td></tr>`; }).join('')}</tbody></table>`;
+}
 function weekly(daily) {
   const out = [];
   for (let i = 0; i < daily.length; i += 7) {
@@ -657,6 +663,7 @@ function viewStats() {
     const rows = S.days > 90 ? weekly(d.daily) : d.daily;
     const vt = d.totals.visits, cv = changeTxt(vt, d.prev.visits), cw = changeTxt(d.totals.views, d.prev.views);
     const since = d.since ? czDate(d.since) : null;
+    const lt = (d.leads || []).reduce((a, r) => a + r.leads, 0), lc = changeTxt(lt, d.leadsPrev || 0);
     box.innerHTML = `
       <div class="kpis">
         <div class="card kpi"><small>Návštěvy</small><b>${num(vt)}</b><span class="ch ${cv.c}">${cv.t}</span></div>
@@ -669,6 +676,7 @@ function viewStats() {
         <div class="chart" data-chart></div>
         <details class="tview"><summary>Zobrazit jako tabulku</summary><table class="tbl"><thead><tr><th>${S.days > 90 ? 'Týden od' : 'Den'}</th><th class="n">Návštěvy</th><th class="n">Zobrazení</th></tr></thead><tbody>${[...rows].reverse().map((r) => `<tr><td>${czDate(r.day)}</td><td class="n">${num(r.visits)}</td><td class="n">${num(r.views)}</td></tr>`).join('')}</tbody></table></details>
       </section>
+      <section class="card"><div class="card-head"><h3>Poptávky podle zdroje <small>${num(lt)} ${plural(lt, 'odeslaná poptávka', 'odeslané poptávky', 'odeslaných poptávek')}${d.leadsPrev || lt ? ` · ${lc.t}` : ''}</small></h3></div>${leadsTable(d)}</section>
       <div class="stat-grid">
         <section class="card"><div class="card-head"><h3>Nejčtenější stránky</h3></div>${d.pages.length ? pagesTable(d.pages, d.totals.views) : '<p class="card-pad muted">Zatím žádná data.</p>'}</section>
         <div style="display:grid;gap:1.4rem">
@@ -677,7 +685,7 @@ function viewStats() {
           <section class="card"><div class="card-head"><h3>Země</h3></div>${shareTable(d.countries, 'Země', vt, (r) => country(r.cc))}</section>
         </div>
       </div>
-      <p class="stat-note"><b>Jak měříme:</b> návštěva = jeden člověk (prohlížeč) za den, zobrazení = každá načtená stránka. Web si do prohlížeče nic neukládá a IP adresy se neukládají, proto nepotřebuje souhlas s cookies. Roboti a vyhledávače se nepočítají. ${since ? `Data máme od ${since}.` : 'Měření běží od spuštění administrace (10. 10. 2026).'}</p>`;
+      <p class="stat-note"><b>Jak měříme:</b> návštěva = jeden člověk (prohlížeč) za den, zobrazení = každá načtená stránka. Web si do prohlížeče nic neukládá a IP adresy se neukládají, proto nepotřebuje souhlas s cookies. Roboti a vyhledávače se nepočítají. Poptávka se započítá jednou, až když se formulář na stránce Kontakt opravdu odešle, a to ke zdroji, odkud člověk na web přišel (i když pak přešel na Kontakt); kontaktní údaje se do statistik neukládají. ${since ? `Data máme od ${since}.` : 'Měření běží od spuštění administrace (10. 10. 2026).'}</p>`;
     const ch = $('[data-chart]'); drawChart(ch, rows, S.metric);
     $('[data-metric]').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; S.metric = b.dataset.m; viewStats(); });
     const ro = new ResizeObserver(debounce(() => { if (ch.isConnected) drawChart(ch, rows, S.metric); else ro.disconnect(); }, 150)); ro.observe(ch);

@@ -14,6 +14,7 @@
       try { if (r && new URL(r).hostname === location.hostname) r = ''; } catch (e) { r = ''; }
       try { u = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
     }
+    if (first && (r || u)) window.__whStatsSrc = { r: r, u: u };   // zdroj návštěvy pro formulář (jen v paměti stránky)
     first = false;
     var d = JSON.stringify({ p: p, r: r, u: u, w: window.innerWidth || 0 });
     try { if (navigator.sendBeacon && navigator.sendBeacon(E, d)) return; } catch (e) {}
