@@ -14,7 +14,7 @@ const CFG = {
 const FILES = { posts: '_data/posts.json' };
 const LABEL = { posts: 'Články' };
 const AUTHOR = 'Mgr. Tomáš Veigl';
-const SITE_IMAGES = ['hero-byt-kuchyn', 'interier-obyvak', 'interier-pokoj', 'interier-svetly-obyvak', 'najemni-smlouva', 'opravy-udrzba', 'prezentace-nemovitosti', 'prohlidka-zajemcu'].map((n) => `images/${n}.jpg`);
+const SITE_IMAGES = ['hero-byt-kuchyn', 'interier-obyvak', 'interier-pokoj', 'interier-svetly-obyvak', 'najemni-smlouva', 'udrzba-naradi', 'prezentace-nemovitosti', 'prohlidka-zajemcu'].map((n) => `images/${n}.jpg`);
 const NOSTAT = 'nsr_nemerit';   // stejný klíč čte /stats.js (administrace běží na stejné doméně jako web)
 
 const S = { sess: null, D: {}, snap: {}, pending: {}, preview: {}, def: false, saving: false, pub: { state: 'off', text: '' }, stats: {}, metric: 'visits', days: 30 };
