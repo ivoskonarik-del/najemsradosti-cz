@@ -253,7 +253,7 @@ def load_posts():
 
 
 def image_of(p):
-    return img_src(p.get('image')) or '/images/interier-svetly-obyvak.jpg'
+    return img_src(p.get('image')) or '/images/obyvak-sedaci-souprava.jpg'
 
 
 def alt_of(p):
